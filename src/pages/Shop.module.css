@@ -1,0 +1,51 @@
+.shop-page {
+    padding: 32px;
+    background-color: #f8f9fb;
+    min-height: 100vh;
+}
+
+.shop-header {
+    margin-bottom: 32px;
+}
+
+/* Grid layout for product cards */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* Main content */
+.shop-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.empty-products {
+    text-align: center;
+    padding: 80px 20px;
+    color: #777;
+    background: white;
+    border-radius: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .shop-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .shop-page {
+        padding: 20px;
+    }
+
+    .product-grid {
+        gap: 16px;
+    }
+
+}

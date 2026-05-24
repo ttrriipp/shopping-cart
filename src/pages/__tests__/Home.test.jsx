@@ -1,15 +1,18 @@
-import Home from "./Home";
+import Home from "../Home";
 import { describe, it, expect } from 'vitest';
 import { render, screen } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import routes from '../../routes'
 
-// home test:
-// - has hero image
-// - has hero text
-// - has cta button
-// 	- navigates to shop
+const router = createMemoryRouter(routes)
+
 describe('Home Page', () => {
     it('renders correctly', () => {
-        render(<Home />);
+        render(
+            <RouterProvider router={router} >
+                <Home />
+            </RouterProvider>
+        );
 
         expect(screen.getByRole("img")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Photos provided by Pexels" })).toBeInTheDocument();
@@ -17,12 +20,3 @@ describe('Home Page', () => {
         expect(screen.getByRole("button", { name: "Shop now" })).toBeInTheDocument();
     });
 })
-
-// 
-// describe('CTA Button', () =>
-//     it('navigates to shop', () => {
-//         // test routing
-//         // render shop
-//
-//     })
-// })
