@@ -13,12 +13,6 @@ export const CartContext = createContext();
 function App() {
     const [cart, setCart] = useState([]);
 
-    const matchHome = useMatch('/');
-    const matchShop = useMatch('/shop');
-    const matchCart = useMatch('/cart');
-
-    const selectedNav = matchHome ? 0 : matchShop ? 1 : matchCart ? 2 : selectedNav;
-
     const addToCart = (product) => {
         const found = cart.find(item => item.id === product.id);
 
@@ -32,15 +26,29 @@ function App() {
         setCart([...cart, product])
     };
 
-    const cartCount = cart.reduce((previous, current) => previous + current.quantity, 0)
+    const updateCartItemQuantity = (cartItem, quantity) => {
+        const updatedCart = cart.map(item =>
+            item.id === cartItem.id ? { ...item, quantity: quantity } : item
+        )
+        setCart(updatedCart)
+    }
+
+    const removeItemFromCart = (cartItem) => {
+        const updatedCart = cart.filter(item => item.id !== cartItem.id)
+        setCart(updatedCart)
+    }
+
+    const cartCount = cart.length
 
     return (
         <Stack className={styles.layout}>
-            <NavBar
-                value={selectedNav}
-                cartCount={cartCount}
-            />
-            <CartContext.Provider value={{ addToCart }}>
+            <NavBar cartCount={cartCount} />
+            <CartContext.Provider value={{
+                cart,
+                updateCartItemQuantity,
+                addToCart,
+                removeItemFromCart,
+            }}>
                 <Outlet />
             </CartContext.Provider>
         </Stack>

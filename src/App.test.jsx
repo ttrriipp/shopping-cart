@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { getByLabelText, getByRole, render, screen } from "@testing-library/react";
+import { findAllByTestId, getByRole, render, screen } from "@testing-library/react";
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from './routes';
@@ -18,6 +18,14 @@ describe('app navigation', () => {
             const homeNavButton = screen.getByRole('tab', { name: /home/i });
             await user.click(homeNavButton);
             expect(screen.getByRole('button', { name: /shop now/i })).toBeInTheDocument();
+
+            const shopNavButton = screen.getByRole('tab', { name: /shop/i });
+            await user.click(shopNavButton);
+            expect(screen.getByRole('heading', { name: /shop/i })).toBeInTheDocument();
+
+            const cartNavButton = screen.getByRole('tab', { name: /cart/i });
+            await user.click(cartNavButton);
+            expect(screen.getByRole('heading', { name: /shopping cart/i })).toBeInTheDocument();
         });
     });
 
@@ -123,17 +131,12 @@ describe('add to cart action', () => {
         it('adds multiple counts of the same item', async () => {
             const products = [
                 {
-                    id: 0,
+                    "id": 0,
                     "title": "productOne",
+                    "price": 100,
+                    "image": "test.jpg",
+                    "category": "test",
                 },
-                {
-                    id: 1,
-                    "title": "productTwo",
-                },
-                {
-                    id: 2,
-                    "title": "productThree",
-                }
             ]
 
             window.fetch = vi.fn(() => {
@@ -159,9 +162,14 @@ describe('add to cart action', () => {
             await user.clear(quantittyInput)
             await user.type(quantittyInput, '2')
 
-            await user.click(firstCardButton)
-            const cartNav = screen.getByRole('tab', { name: /cart/i });
-            expect(cartNav.textContent).toMatch(/(2)/);
+            await user.click(firstCardButton);
+
+            const cartNavButton = screen.getByRole('tab', { name: 'Cart(1)' });
+            await user.click(cartNavButton);
+
+            const itemQuantity = screen.getByRole('textbox');
+
+            expect(itemQuantity).toHaveValue('2');
         })
     })
 })

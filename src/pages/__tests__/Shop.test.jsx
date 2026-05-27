@@ -47,7 +47,7 @@ describe('shop page', () => {
         expect(cards[2].textContent).toBe('productThree');
     });
 
-    it('renders the cards correctly', async () => {
+    it('renders empty text if shop is empty', async () => {
         const products = []
 
         window.fetch = vi.fn(() => {
@@ -59,9 +59,9 @@ describe('shop page', () => {
 
         render(<Shop />);
 
-        const emptyText = await screen.findByText("Shop is empty.");
+        const emptyProductsText = await screen.findByText("Shop is empty.");
 
-        expect(emptyText).toBeInTheDocument;
+        expect(emptyProductsText).toBeInTheDocument;
     });
 
 })

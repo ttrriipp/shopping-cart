@@ -16,6 +16,18 @@ function TestWrapper() {
 }
 
 describe('quantity input', () => {
+    it('renders with initial value', () => {
+        render(
+            <QuantityInput
+                label="Quantity"
+                value={5}
+            />
+        );
+
+        expect(screen.getByText('Quantity')).toBeInTheDocument();
+        expect(screen.getByRole('textbox')).toHaveValue('5');
+    })
+
     it('renders correctly what is typed', async () => {
         const user = userEvent.setup();
         render(<QuantityInput />);

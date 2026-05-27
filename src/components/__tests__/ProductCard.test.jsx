@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/react";
 describe('product card', () => {
     it('renders correctly', () => {
         const product = {
-            imageUrl: "http://example.com/",
+            image: "http://example.com/",
             title: "item",
             price: "69",
             category: "cool",
@@ -14,7 +14,7 @@ describe('product card', () => {
         render(<ProductCard product={product} />);
 
         // renders the correct product image
-        expect(screen.getByAltText('product image').src).toBe(product.imageUrl);
+        expect(screen.getByAltText(product.title).src).toBe(product.image);
         // renders the correct category 
         expect(screen.getByText(product.category)).toBeInTheDocument();
         // renders the correct price 

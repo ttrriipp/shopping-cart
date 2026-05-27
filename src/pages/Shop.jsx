@@ -46,7 +46,6 @@ const Shop = () => {
                     {products && (
                         <div className={styles["product-grid"]}>
                             {products.map((product) => (
-
                                 <ProductCard
                                     data-testid="product-card"
                                     product={product}
@@ -56,7 +55,11 @@ const Shop = () => {
                         </div>
                     )}
                     {(products && products.length < 1) && (
-                        <Typography variant="h5" fontWeight="bold">Shop is empty.</Typography>
+                        <Typography
+                            variant="h5"
+                            fontWeight="bold"
+                            className={styles['empty-products']}
+                        >Shop is empty.</Typography>
                     )}
                 </main>
             </div>

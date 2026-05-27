@@ -9,7 +9,7 @@ const ProductCard = ({ product }) => {
 
     return (
         <div className={styles['product-card']} data-testid="product-card">
-            <img src={product.image} alt="product image" />
+            <img src={product.image} alt={product.title} />
             <div className={styles['product-meta']}>
                 <Typography
                     variant="body2"
@@ -40,6 +40,7 @@ const ProductCard = ({ product }) => {
                     min="1"
                     value={quantity}
                     onValueChange={setQuantity}
+                    label="Quantity"
                 />
                 <AddToCartButton
                     product={{ ...product, quantity }}

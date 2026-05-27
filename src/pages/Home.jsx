@@ -6,21 +6,47 @@ import { useLinkClickHandler } from 'react-router';
 const Home = () => {
     return (
         <div className={styles.container}>
-            <div>
-                <img src={heroImage} alt="App Hero Image" className={styles.heroImage} />
-                <Link href="https://www.pexels.com">Photos provided by Pexels</Link>
+
+            <div className={styles.imageSection}>
+                <img
+                    src={heroImage}
+                    alt="App Hero"
+                    className={styles.heroImage}
+                />
+
+                <Link
+                    href="https://www.pexels.com"
+                    className={styles.photoCredit}>
+                    Photos provided by Pexels
+                </Link>
             </div>
-            <div>
-                <Typography variant="h1" gutterBottom sx={{
-                    fontWeight: 'bold'
-                }}>
+
+            <div className={styles.content}>
+                <Typography
+                    variant="h1"
+                    gutterBottom
+                    className={styles.heading}
+                    sx={{
+                        fontWeight: 'bold'
+                    }}>
                     Welcome to Shopeeps
                 </Typography>
+
+                <Typography
+                    variant="body1"
+                    className={styles.subtext}>
+                    Discover curated products, great prices,
+                    and an effortless shopping experience.
+                </Typography>
+
                 <Button
                     variant="contained"
-                    onClick={useLinkClickHandler('/shop')}
-                >Shop now</Button>
+                    className={styles.ctaButton}
+                    onClick={useLinkClickHandler('/shop')}>
+                    Shop now
+                </Button>
             </div>
+
         </div>
     );
 }
